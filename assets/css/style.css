@@ -1,0 +1,25 @@
+/* Sembunyikan semua halaman secara default */
+.page { 
+    display: none; 
+}
+
+/* Tampilkan hanya halaman yang aktif */
+.page.active { 
+    display: block; 
+    animation: fadeIn 0.5s ease;
+}
+
+/* Animasi mobile menu */
+#mobile-menu {
+    transition: transform 0.3s ease-in-out;
+    transform: translateX(100%);
+}
+
+#mobile-menu.open {
+    transform: translateX(0);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

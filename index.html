@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZZAQNEAKERS | Premium Footwear</title>
+    <link rel="icon" type="image/png" href="assets/img/logo4.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#001F3F', 
+                        background: '#F5F5DC', 
+                        accent: '#D4AF37', 
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background font-sans text-gray-900">
+
+    <nav class="sticky top-0 z-50 bg-primary text-background shadow-lg py-4 px-6 md:px-12 flex justify-between items-center">
+        <button class="md:hidden text-background" onclick="toggleMenu()">
+            <i data-lucide="menu"></i>
+        </button>
+        <h1 class="text-xl md:text-2xl font-display font-bold tracking-wider cursor-pointer" onclick="navigateTo('home')">ZZAQNEAKERS</h1>
+        <div class="hidden md:flex space-x-8 font-medium">
+            <a href="#" onclick="navigateTo('home')" class="hover:text-accent transition">Home</a>
+            <a href="#" onclick="navigateTo('products')" class="hover:text-accent transition">Products</a>
+            <a href="#" onclick="navigateTo('about')" class="hover:text-accent transition">About Us</a>
+        </div>
+        <div class="relative cursor-pointer" onclick="navigateTo('cart')">
+            <i data-lucide="shopping-cart" class="w-6 h-6 hover:text-accent transition"></i>
+            <span id="cart-count" class="absolute -top-2 -right-2 bg-accent text-primary text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="fixed inset-0 z-[60] bg-primary flex flex-col items-center justify-center space-y-8 md:hidden">
+        <button onclick="toggleMenu()" class="absolute top-6 right-6 text-background"><i data-lucide="x" class="w-8 h-8"></i></button>
+        <a href="#" onclick="handleMobileNav('home')" class="text-2xl font-display text-background">Home</a>
+        <a href="#" onclick="handleMobileNav('products')" class="text-2xl font-display text-background">Products</a>
+        <a href="#" onclick="handleMobileNav('about')" class="text-2xl font-display text-background">About Us</a>
+    </div>
+
+    <main id="app-container" class="min-h-screen">
+        <section id="home" class="page active">
+            <div class="relative h-[70vh] flex items-center justify-center text-center px-4 bg-cover bg-center" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.pexels.com/photos/1598505/pexels-photo-1598505.jpeg ')">
+                <div class="text-white space-y-6">
+                    <h2 class="text-4xl md:text-7xl font-display font-bold">Step Into Your Style</h2>
+                    <button onclick="navigateTo('products')" class="bg-accent text-primary px-8 py-3 rounded-full font-bold">Shop Now</button>
+                </div>
+            </div>
+            <div class="py-16 px-6 max-w-7xl mx-auto text-center">
+                <h3 class="text-3xl font-display font-bold text-primary mb-10">Best Sellers</h3>
+                <div id="featured-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
+            </div>
+        </section>
+
+        <section id="products" class="page py-12 px-6 max-w-7xl mx-auto">
+            <h2 class="text-3xl font-display font-bold text-primary mb-8">Collection</h2>
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </section>
+
+        <section id="product-detail" class="page py-12 px-6 max-w-6xl mx-auto">
+            <div id="detail-content" class="flex flex-col md:flex-row gap-12 bg-white p-6 rounded-3xl shadow-xl"></div>
+        </section>
+
+        <section id="cart" class="page py-12 px-6 max-w-4xl mx-auto">
+            <h2 class="text-3xl font-display font-bold text-primary mb-8 text-center">Your Cart</h2>
+            <div id="cart-items" class="space-y-4"></div>
+            <div id="cart-summary" class="mt-8 p-6 bg-white rounded-2xl shadow-md hidden">
+                <div class="flex justify-between text-xl font-bold mb-6"><span>Total:</span><span id="cart-total">$0.00</span></div>
+                <button onclick="navigateTo('checkout')" class="w-full bg-primary text-white py-4 rounded-xl font-bold">Checkout</button>
+            </div>
+        </section>
+
+        <section id="checkout" class="page py-12 px-6 max-w-2xl mx-auto">
+            <div class="bg-white p-8 rounded-3xl shadow-xl">
+                <h2 class="text-2xl font-display font-bold text-primary mb-6">Checkout</h2>
+                <form id="checkout-form" class="space-y-4">
+                    <input type="text" placeholder="Full Name" required class="w-full p-4 border rounded-xl">
+                    <input type="text" placeholder="Address" required class="w-full p-4 border rounded-xl">
+                    <button type="submit" class="w-full bg-accent text-primary py-4 rounded-xl font-bold">Place Order</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="about" class="page py-20 px-6 max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl font-display font-bold text-primary mb-8">About Us</h2>
+            <p>At ZZAQNEAKERS, we believe that sneakers are more than just footwear — they are a statement of identity, confidence, and lifestyle. Every step you take tells a story, and we are here to make sure it is a bold one.
+            Founded with a passion for modern design and everyday comfort, ZZAQNEAKERS delivers premium-quality sneakers crafted with attention to detail, durability, and style. We carefully select materials and refine every silhouette to ensure each pair feels as good as it looks.
+            Our mission is simple: to create sneakers that move with you — from daily routines to meaningful moments. With a clean aesthetic and timeless design, ZZAQNEAKERS is made for those who value quality, comfort, and self-expression in every step.
+            </p>
+        </section>
+    </main>
+
+    <footer class="bg-primary text-white py-8 text-center text-sm">
+        <p>&copy; 2026 ZZAQNEAKERS.</p>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
